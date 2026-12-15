@@ -1,0 +1,30 @@
+---
+date: 2026-11-02
+url: https://www.example.com/recipes/lentil-soup
+image: https://www.example.com/images/lentil-soup.jpg
+---
+
+# [Red Lentil Soup](https://www.example.com/recipes/lentil-soup)
+
+A warming, budget-friendly soup with red lentils, carrots and a little cumin.
+
+![Red Lentil Soup](https://www.example.com/images/lentil-soup.jpg)
+
+### Ingredients
+
+- 1 tbsp olive oil
+- 1 onion, chopped
+- 2 carrots, diced
+- 2 garlic cloves, crushed
+- 1 tsp ground cumin
+- 200g red lentils, rinsed
+- 1.2 litres vegetable stock
+- Juice of &frac12; lemon
+- Salt &amp; pepper
+
+### Instructions
+
+- Heat the olive oil in a large pan and soften the onion and carrots for 10 minutes.
+- Add the garlic cloves and cumin and cook for 1 minute.
+- Tip in the red lentils and vegetable stock. Bring to the boil, then simmer for 20 minutes until the lentils are soft.
+- Blend until smooth, add the lemon juice and season. Don&#39;t skip the lemon &ndash; it lifts the whole soup.

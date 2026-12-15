@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<!-- The README image. To make docs/showcase.png again after an edit, from this folder (Windows, Edge):
+     msedge --headless=new --hide-scrollbars --force-device-scale-factor=2 --window-size=1200,1715 --virtual-time-budget=15000 --screenshot=showcase.png showcase.html
+     with the full path to showcase.html as a file:/// address. If the page grows, raise 1715 to its new height. -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Culinarian showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+:root {
+  --sage: #dbe4d0;
+  --sage-deep: #cbd8bf;
+  --bay: #1c3426;
+  --pepper: #4b5f50;
+  --paper: #fbfaf4;
+  --herb: #6ccb7c;
+  --saffron: #efae3a;
+  --ui-bg: #14211a;
+  --ui-card: #1b2b22;
+  --ui-line: #2a3d31;
+  --ui-text: #e7eee7;
+  --ui-muted: #8fa596;
+  --ui-chip: rgba(108, 203, 124, 0.16);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1200px; background: var(--sage); }
+body { font-family: "Bricolage Grotesque", system-ui, sans-serif; color: var(--bay); -webkit-font-smoothing: antialiased; }
+svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+/* Hero */
+.hero { position: relative; height: 772px; padding: 64px 64px 0; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+.brand .badge { width: 40px; height: 40px; border-radius: 12px; background: var(--bay); color: var(--herb); display: grid; place-items: center; }
+.brand .badge svg { width: 24px; height: 24px; }
+h1 { margin-top: 44px; width: 500px; font-size: 82px; line-height: 0.94; font-weight: 800; letter-spacing: -0.035em; font-variation-settings: "opsz" 96; }
+.lede { margin-top: 22px; width: 470px; font-size: 21px; line-height: 1.42; color: var(--pepper); }
+.how { margin-top: 34px; width: 480px; display: grid; gap: 16px; list-style: none; }
+.how li { display: grid; grid-template-columns: 38px 1fr; gap: 14px; align-items: start; }
+.how .n { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--bay); display: grid; place-items: center; font-weight: 700; font-size: 17px; }
+.how b { display: block; font-size: 18px; font-weight: 700; line-height: 1.25; }
+.how span { display: block; font-size: 16px; line-height: 1.35; color: var(--pepper); }
+
+/* Phone */
+.phone { position: absolute; left: 578px; top: 56px; width: 340px; height: 650px; border-radius: 46px; background: var(--bay); padding: 11px; }
+.screen { width: 100%; height: 100%; border-radius: 36px; background: var(--ui-bg); overflow: hidden; position: relative; color: var(--ui-text); padding: 46px 16px 0; font-size: 14px; }
+.notch { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 96px; height: 24px; border-radius: 14px; background: #0c140f; }
+.bar { display: flex; justify-content: space-between; align-items: center; }
+.seg { display: flex; background: #0f1913; border-radius: 999px; padding: 3px; border: 1px solid var(--ui-line); }
+.seg span { padding: 6px 10px; border-radius: 999px; font-size: 12.5px; color: var(--ui-muted); }
+.seg span.on { background: var(--ui-card); color: var(--ui-text); }
+.serv { display: flex; align-items: center; gap: 4px; }
+.rb { width: 30px; height: 30px; border-radius: 50%; background: var(--ui-card); border: 1px solid var(--ui-line); display: grid; place-items: center; color: var(--ui-text); font-size: 16px; line-height: 1; }
+.serv .num { text-align: center; line-height: 1; padding: 2px 6px; }
+.serv .num b { display: block; font-size: 18px; color: var(--herb); }
+.serv .num small { font-size: 9px; color: var(--ui-muted); letter-spacing: 0.06em; }
+.stepline { margin-top: 18px; display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--ui-muted); }
+.stepline em { font-style: normal; color: var(--herb); letter-spacing: 0; font-size: 12px; }
+.prog { margin-top: 8px; height: 5px; border-radius: 3px; background: var(--ui-line); }
+.prog i { display: block; width: 58%; height: 100%; border-radius: 3px; background: var(--herb); }
+.card { margin-top: 14px; background: var(--ui-card); border-radius: 20px; padding: 18px 16px 16px; }
+.st { font-size: 19.5px; line-height: 1.72; }
+.chip { background: var(--ui-chip); border-radius: 8px; padding: 2px 7px 3px; white-space: nowrap; font-weight: 600; }
+.q { background: var(--herb); color: var(--ui-bg); border-radius: 999px; padding: 0 6px; margin-right: 5px; font-size: 0.72em; font-weight: 700; vertical-align: 0.12em; }
+.tchip { background: rgba(239, 174, 58, 0.16); color: #f6c873; border-radius: 8px; padding: 2px 7px 3px; white-space: nowrap; font-weight: 600; }
+.tchip svg { width: 15px; height: 15px; vertical-align: -2px; margin-right: 3px; stroke-width: 2.4; }
+.inthis { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--ui-line); }
+.inthis h4 { font-size: 10px; letter-spacing: 0.1em; color: var(--ui-muted); font-weight: 700; margin-bottom: 6px; }
+.inthis p { font-size: 13.5px; line-height: 1.6; color: var(--ui-text); }
+.inthis p b { font-weight: 700; }
+.inthis p span { color: var(--ui-muted); }
+.nav { margin-top: 14px; display: flex; gap: 10px; }
+.nav span { flex: 1; text-align: center; padding: 11px 0; border-radius: 14px; font-weight: 600; font-size: 14px; background: var(--ui-card); color: var(--ui-text); }
+.nav span.go { background: var(--herb); color: var(--ui-bg); }
+.timers { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 12px 18px; background: #101a14; border-top: 1px solid var(--ui-line); display: grid; gap: 8px; }
+.tm { position: relative; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 12px; border-radius: 14px; background: var(--ui-card); overflow: hidden; }
+.tm .fill { position: absolute; inset: 0 auto 0 0; background: rgba(239, 174, 58, 0.16); }
+.tm .clock { position: relative; font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums; }
+.tm .lab { position: relative; flex: 1; font-size: 12px; color: var(--ui-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tm .rb { position: relative; width: 28px; height: 28px; font-size: 11px; font-weight: 700; }
+.tm .rb svg { width: 13px; height: 13px; stroke-width: 2.6; }
+.tm.done .clock { color: var(--herb); font-size: 14px; }
+.tm.done .fill { background: rgba(108, 203, 124, 0.14); width: 100%; }
+
+/* Margin notes */
+.note { position: absolute; font-family: "Caveat", cursive; font-weight: 700; font-size: 29px; line-height: 0.98; color: var(--bay); width: 200px; }
+.arrows { position: absolute; inset: 0; pointer-events: none; }
+.arrows path { fill: none; stroke: var(--bay); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Reads your recipes */
+.reads { padding: 8px 64px 56px; }
+.reads h2 { font-size: 46px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; font-variation-settings: "opsz" 72; }
+.reads .sub { margin-top: 12px; width: 620px; font-size: 19px; line-height: 1.45; color: var(--pepper); }
+.flow { margin-top: 30px; display: grid; grid-template-columns: 372px 64px 330px 1fr; align-items: center; gap: 0 4px; }
+.paper { background: var(--paper); border-radius: 6px; padding: 20px 22px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13.2px; line-height: 1.62; color: #3b463f; transform: rotate(-1.6deg); box-shadow: 0 1px 0 #d5dccb, 0 14px 30px -18px rgba(28, 52, 38, 0.45); white-space: pre-wrap; }
+.paper .h { color: #8a5a12; }
+.flow .arrow { display: grid; place-items: center; color: var(--bay); }
+.flow .arrow svg { width: 52px; height: 40px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.result { background: var(--ui-bg); border-radius: 22px; padding: 18px 16px; color: var(--ui-text); }
+.result .title { font-size: 19px; font-weight: 700; }
+.facts { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.facts span { font-size: 12.5px; padding: 4px 9px; border-radius: 999px; background: var(--ui-card); color: var(--ui-muted); border: 1px solid var(--ui-line); }
+.facts span b { color: var(--ui-text); font-weight: 700; }
+.result .card { margin-top: 12px; padding: 14px 14px 12px; }
+.result .st { font-size: 15.5px; line-height: 1.75; }
+.result .small { margin-top: 10px; font-size: 12px; color: var(--ui-muted); }
+.kinds { padding-left: 26px; list-style: none; display: grid; gap: 9px; }
+.kinds li { display: flex; gap: 9px; align-items: flex-start; font-size: 16px; line-height: 1.3; }
+.kinds li svg { width: 19px; height: 19px; color: #3d8f4c; stroke-width: 2.6; margin-top: 1px; }
+
+.tools { margin-top: 42px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.tool { background: var(--paper); border-radius: 18px; padding: 20px 22px 22px; }
+.tool .ic { width: 42px; height: 42px; border-radius: 12px; background: var(--sage-deep); color: var(--bay); display: grid; place-items: center; }
+.tool h3 { margin-top: 14px; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+.tool p { margin-top: 6px; font-size: 15.5px; line-height: 1.42; color: var(--pepper); }
+
+/* Footer */
+.foot { background: var(--bay); color: var(--paper); padding: 30px 64px; display: flex; justify-content: space-between; align-items: center; gap: 40px; }
+.foot .free { font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
+.foot .free small { display: block; margin-top: 4px; font-size: 16px; font-weight: 400; color: #b9cbb9; letter-spacing: 0; }
+.foot .get { text-align: right; font-size: 16px; color: #b9cbb9; line-height: 1.5; }
+.foot .get b { color: var(--herb); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="brand">
+    <span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/></svg></span>
+    Culinarian
+  </div>
+  <h1>Cook from your notes.</h1>
+  <p class="lede">A cooking mode for Obsidian. Open any recipe note and Culinarian walks you through it one step at a time, with the amounts and timers right where you need them.</p>
+  <ol class="how">
+    <li><span class="n">1</span><div><b>Open a recipe</b><span>Tap the chef's hat on any recipe note.</span></div></li>
+    <li><span class="n">2</span><div><b>Follow one step at a time</b><span>Big text, and each step shows exactly what goes in.</span></div></li>
+    <li><span class="n">3</span><div><b>Tap a time to start a timer</b><span>Run several at once while you carry on cooking.</span></div></li>
+    <li><span class="n">4</span><div><b>Cooking for more?</b><span>Change the servings and every amount follows.</span></div></li>
+  </ol>
+
+  <div class="phone">
+    <div class="screen">
+      <div class="notch"></div>
+      <div class="bar">
+        <div class="seg"><span>Ingredients</span><span class="on">Steps</span></div>
+        <div class="serv" id="t-serv"><span class="rb">&minus;</span><span class="num"><b>4</b><small>SERVINGS</small></span><span class="rb">+</span></div>
+      </div>
+      <div class="stepline">STEP 7 OF 12 <em>Cook</em></div>
+      <div class="prog"><i></i></div>
+      <div class="card">
+        <p class="st" id="t-step">Fry the <span class="chip"><span class="q">8</span>chicken thighs</span> in the <span class="chip"><span class="q">2 tbsp</span>oil</span> for <span class="tchip" id="t-timer"><svg class="i" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>6 minutes</span> a side, until deep golden and crisp.</p>
+        <div class="inthis">
+          <h4>IN THIS STEP</h4>
+          <p><b>8</b> chicken thighs<span>, crumbed</span></p>
+          <p><b>2 tbsp</b> vegetable oil <span>(of 3 tbsp)</span></p>
+        </div>
+      </div>
+      <div class="nav"><span>Back</span><span class="go">Next step</span></div>
+      <div class="timers">
+        <div class="tm" id="t-run"><i class="fill" style="width: 31%"></i><span class="clock">4:08</span><span class="lab">6 minutes · step 7</span><span class="rb"><svg class="i" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></span><span class="rb">+1</span></div>
+        <div class="tm done"><i class="fill"></i><span class="clock">Done at 18:42</span><span class="lab">20 minutes · step 3</span><span class="rb">+1</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note" style="left: 968px; top: 65px;">amounts change<br>with your servings</div>
+  <div class="note" style="left: 968px; top: 193px;">one step at a time,<br>in big text</div>
+  <div class="note" style="left: 968px; top: 290px;">tap a time,<br>get a timer</div>
+  <div class="note" style="left: 968px; top: 573px;">they keep going<br>while you cook on</div>
+  <svg class="arrows" width="1200" height="772" viewBox="0 0 1200 772">
+    <path d="M962 95 C 946 100, 936 118, 924 131"/><path d="M924 131 l 12.5 -3.7 M924 131 l 3.1 -12.6"/>
+    <path d="M962 223 C 946 226, 936 236, 924 243"/><path d="M924 243 l 13.0 -0.1 M924 243 l 6.4 -11.3"/>
+    <path d="M962 320 C 946 319, 936 314, 924 310"/><path d="M924 310 l 9.0 9.4 M924 310 l 12.6 -3.1"/>
+    <path d="M962 603 C 946 603, 936 603, 924 603"/><path d="M924 603 l 11.3 6.5 M924 603 l 11.3 -6.5"/>
+  </svg>
+</section>
+
+<section class="reads">
+  <h2>It reads the recipes you already have.</h2>
+  <p class="sub">No special format and nothing to convert. Notes you typed yourself, pages pasted from a website and recipes from an AI chat all open ready to cook.</p>
+  <div class="flow">
+<div class="paper"><span class="h">CRISPY CHICKEN THIGHS</span>
+Serves 4
+Prep time: 15 mins
+
+<span class="h">**You will need:**</span>
+• 8 chicken thighs
+• 50g plain flour
+• 2 eggs, beaten
+• 100g breadcrumbs
+
+<span class="h">Instructions</span>
+Bash the chicken thighs flat and season.
+Dip in the flour, then the eggs, then the breadcrumbs.
+Fry for 6 minutes a side until golden.</div>
+    <div class="arrow"><svg viewBox="0 0 52 40"><path d="M4 22 C 16 12, 30 12, 46 20"/><path d="M46 20 l -12 -7 M46 20 l -11 8"/></svg></div>
+    <div class="result">
+      <div class="title">Crispy chicken thighs</div>
+      <div class="facts"><span><b>Serves 4</b></span><span>Prep <b>15 mins</b></span><span><b>4</b> ingredients</span><span><b>3</b> steps</span><span><b>1</b> timer</span></div>
+      <div class="card">
+        <p class="st">Dip in the <span class="chip"><span class="q">50g</span>flour</span>, then the <span class="chip"><span class="q">2</span>eggs</span>, then the <span class="chip"><span class="q">100g</span>breadcrumbs</span>.</p>
+      </div>
+      <p class="small">Step 2 of 3, straight from the note above.</p>
+    </div>
+    <ul class="kinds">
+      <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Bold, capitals or plain-text headings</li>
+      <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Recipe cards copied from websites</li>
+      <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>AI recipes with "For the sauce" groups</li>
+      <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Ingredients in tables and callouts</li>
+      <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Cups, ounces and "1 ½ teaspoons"</li>
+      <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>German, French, Spanish, Italian and Dutch</li>
+    </ul>
+  </div>
+
+  <div class="tools">
+    <div class="tool">
+      <div class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg></div>
+      <h3>Clip recipes from the web</h3>
+      <p>A Web Clipper template saves the recipe from most recipe sites, without the life story, ready to cook.</p>
+    </div>
+    <div class="tool">
+      <div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/></svg></div>
+      <h3>Tidy a messy note</h3>
+      <p>One command turns it into clean headings and lists. You see every change before it's made.</p>
+    </div>
+    <div class="tool">
+      <div class="ic"><svg class="i" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></div>
+      <h3>Check your whole collection</h3>
+      <p>A report of which recipes read cleanly, and why any don't. It never changes a note.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="free">Free and open source.<small>No account, no internet connection needed, no tracking. Phone, tablet and desktop.</small></div>
+  <div class="get">In Obsidian, open Community plugins<br>and search for <b>Culinarian</b></div>
+</footer>
+
+</body>
+</html>
