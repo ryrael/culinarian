@@ -1,0 +1,37 @@
+---
+servings: "4"
+prep: "PT15M"
+cook: "PT1H"
+total: "PT75M"
+source: "https://www.example.com/recipes/smoky-sausage-bean-casserole/"
+culinarian: true
+tags:
+  - "recipe"
+---
+# Smoky Sausage and Butter Bean Casserole
+
+A cosy one-pot supper of sausages and butter beans in a smoky tomato sauce. Most of the cooking happens in the oven while you get on with something else.
+
+## Ingredients
+
+- 2 tbsp olive oil
+- 8 good-quality sausages
+- 1 large onion, sliced
+- 2 cloves garlic, crushed
+- 2 tsp smoked paprika
+- 400 g chopped tomatoes
+- 300 ml chicken stock
+- 1 tbsp tomato purée
+- 2 x 400 g tins butter beans, drained
+- Small bunch parsley, chopped
+- Salt and pepper, to taste
+
+## Method
+
+1. Heat the oven to 180°C (160°C fan). Warm the olive oil in a large flameproof casserole and brown the sausages all over, about 8 minutes. Lift them out onto a plate.
+2. Cook the onion in the same casserole over a low heat for 10 minutes until soft. Stir in the garlic and smoked paprika for 1 minute.
+3. Add the chopped tomatoes, chicken stock and tomato purée, then the butter beans. Bring to a simmer and put the sausages back in.
+4. Cover and bake for 45 minutes, taking the lid off for the last 15 minutes so the sauce thickens.
+5. Season with salt and pepper, scatter over the parsley and serve with crusty bread or mash.
+
+## Notes

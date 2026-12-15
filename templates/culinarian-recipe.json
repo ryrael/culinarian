@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Culinarian recipe",
+  "behavior": "create",
+  "noteContentFormat": "# {{schema:@Recipe:name ?? title}}\n\n{{schema:@Recipe:description ?? description}}\n\n## Ingredients\n\n{{schema:@Recipe:recipeIngredient|list}}\n\n## Method\n\n{% set method = schema:@Recipe:recipeInstructions %}\n{% set firstStep = method|first %}\n{% if firstStep == method %}\n{{method}}\n{% else %}\n{% for step in method %}\n{% if step.itemListElement %}\n### {{step.name}}\n\n{% for sub in step.itemListElement %}\n{% set text = sub.text ?? sub.name ?? sub %}\n{{loop.index}}. {{text|replace:\"/\\s+/g\":\" \"|trim}}\n{% endfor %}\n\n{% else %}\n{% set text = step.text ?? step.name ?? step %}\n{{loop.index}}. {{text|replace:\"/\\s+/g\":\" \"|trim}}\n{% endif %}\n{% endfor %}\n{% endif %}\n\n## Notes\n",
+  "properties": [
+    {
+      "name": "servings",
+      "value": "{{schema:@Recipe:recipeYield|first}}",
+      "type": "text"
+    },
+    {
+      "name": "prep",
+      "value": "{{schema:@Recipe:prepTime}}",
+      "type": "text"
+    },
+    {
+      "name": "cook",
+      "value": "{{schema:@Recipe:cookTime}}",
+      "type": "text"
+    },
+    {
+      "name": "total",
+      "value": "{{schema:@Recipe:totalTime}}",
+      "type": "text"
+    },
+    {
+      "name": "source",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "culinarian",
+      "value": "true",
+      "type": "checkbox"
+    },
+    {
+      "name": "tags",
+      "value": "recipe",
+      "type": "multitext"
+    }
+  ],
+  "triggers": [
+    "schema:@Recipe"
+  ],
+  "noteNameFormat": "{{schema:@Recipe:name ?? title}}",
+  "path": "Recipes"
+}

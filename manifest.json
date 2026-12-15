@@ -1,0 +1,11 @@
+{
+  "id": "culinarian",
+  "name": "Culinarian",
+  "version": "1.4.0",
+  "minAppVersion": "1.4.0",
+  "description": "Turn a recipe note into a step-by-step cooking view with per-step ingredient amounts, tap timers, servings scaling and keep-awake.",
+  "author": "Ryan",
+  "authorUrl": "https://github.com/ryrael",
+  "fundingUrl": "https://ko-fi.com/RYAN0732",
+  "isDesktopOnly": false
+}

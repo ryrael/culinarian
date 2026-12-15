@@ -1,0 +1,15 @@
+# Pancakes
+
+## Ingredients
+
+| Ingredient | Amount |
+|------------|--------|
+| Plain flour | 100g |
+| Eggs | 2 |
+| Milk | 300ml |
+| Sunflower oil | 1 tbsp |
+
+## Method
+
+1. Whisk the flour, eggs and milk into a smooth batter. Rest for 30 minutes.
+2. Heat a little sunflower oil in a frying pan and cook each pancake for 1 minute a side.
