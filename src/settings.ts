@@ -20,6 +20,8 @@ export interface CulinarianSettings {
   keepAwake: boolean;
   askForRating: boolean;
   timerSound: boolean;
+  /** Minutes a finished timer stays up before it clears itself; 0 keeps it until dismissed. */
+  timerAlertMinutes: number;
   tapToAdvance: boolean;
   startInSteps: boolean;
   fontSize: FontSize;
@@ -41,6 +43,7 @@ export const DEFAULT_SETTINGS: CulinarianSettings = {
   keepAwake: true,
   askForRating: true,
   timerSound: true,
+  timerAlertMinutes: 5,
   tapToAdvance: true,
   startInSteps: false,
   fontSize: "medium",
@@ -250,6 +253,20 @@ export class CulinarianSettingTab extends PluginSettingTab {
           this.plugin.timers.soundEnabled = v;
           await save();
         }),
+      );
+
+    new Setting(containerEl)
+      .setName("Finished timers clear after")
+      .setDesc("A finished timer stays at the top as an alert, with buttons to add more time, then clears itself.")
+      .addDropdown((d) =>
+        d
+          .addOptions({ "1": "1 minute", "2": "2 minutes", "5": "5 minutes", "10": "10 minutes", "15": "15 minutes", "0": "Never" })
+          .setValue(String(s.timerAlertMinutes))
+          .onChange(async (v) => {
+            s.timerAlertMinutes = Number(v);
+            this.plugin.timers.setAlertMinutes(s.timerAlertMinutes);
+            await save();
+          }),
       );
 
     new Setting(containerEl)

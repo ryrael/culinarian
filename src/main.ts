@@ -40,6 +40,7 @@ export default class CulinarianPlugin extends Plugin {
   async onload(): Promise<void> {
     await this.loadSettings();
     this.timers.soundEnabled = this.settings.timerSound;
+    this.timers.setAlertMinutes(this.settings.timerAlertMinutes);
     // Timers are kept on the device, not in data.json, which syncs: a timer on the phone
     // means nothing on the laptop. Obsidian before 1.8.7 has no such storage, so there they
     // last as long as the app stays open, as before.

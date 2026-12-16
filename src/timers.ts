@@ -14,6 +14,8 @@ export interface Timer {
   stepIndex: number;
   /** Epoch ms when it finished. */
   finishedAt?: number;
+  /** Epoch ms when its finish was shown, which can be later than finishedAt. The alert clears itself counting from here. */
+  alertedAt?: number;
 }
 
 /** What is kept on the device, so the timer bar comes back after the phone closed Obsidian. */
@@ -28,6 +30,10 @@ const KEEP_FINISHED_MS = 60 * 60 * 1000;
 const KEEP_PAUSED_MS = 12 * 60 * 60 * 1000;
 /** Noticed this late, a timer finished while the phone was locked or Obsidian was in the background. */
 const LATE_MS = 60 * 1000;
+/** When the chime plays while a finished timer's alert stands, counted from the alert: at once, then twice more. */
+export const CHIME_AT_MS = [0, 30_000, 60_000];
+/** How long a finished timer stays up as an alert unless a setting says otherwise. 0 keeps it until dismissed. */
+export const DEFAULT_ALERT_MINUTES = 5;
 
 function finishedAgo(lateMs: number, endedAt: number): string {
   const min = Math.round(lateMs / 60_000);
@@ -52,6 +58,7 @@ function savedTimer(raw: unknown): Timer | null {
     filePath: r.filePath,
     stepIndex: r.stepIndex as number,
     finishedAt: num(r.finishedAt) ? (r.finishedAt as number) : undefined,
+    alertedAt: num(r.alertedAt) ? (r.alertedAt as number) : undefined,
   };
 }
 
@@ -62,7 +69,13 @@ export class TimerManager {
   private nextId = 1;
   private interval: number | null = null;
   private audio: AudioContext | null = null;
+  /** The "Timer done" notice of each finished timer, closed with its alert. */
+  private notices = new Map<number, Notice>();
+  /** How many chimes each finished timer has had, of CHIME_AT_MS. */
+  private chimes = new Map<number, number>();
   soundEnabled = true;
+  /** Minutes a finished timer stays up as an alert before it clears itself. 0 keeps it until dismissed. */
+  private alertMs = DEFAULT_ALERT_MINUTES * 60_000;
   /** Called when a timer starts, changes, finishes or goes; not on every tick. */
   onSave: ((saved: SavedTimers) => void) | null = null;
 
@@ -121,28 +134,48 @@ export class TimerManager {
     this.changed();
   }
 
-  addMinute(id: number): void {
+  /** Sets how long a finished timer stays up; alerts already up count from when they were shown. */
+  setAlertMinutes(minutes: number): void {
+    this.alertMs = Math.max(0, minutes) * 60_000;
+    if (this.needsTicking()) this.ensureTicking();
+  }
+
+  /** Seconds until a finished timer's alert clears itself, or null if it stays until dismissed. */
+  clearsIn(t: Timer, now = Date.now()): number | null {
+    if (!t.done || !this.alertMs || t.alertedAt === undefined) return null;
+    return Math.max(0, Math.ceil((t.alertedAt + this.alertMs - now) / 1000));
+  }
+
+  /** More time on a timer. A finished one starts again with just that time, and its alert goes. */
+  addTime(id: number, seconds: number): void {
     const t = this.find(id);
-    if (!t) return;
+    if (!t || !(seconds > 0)) return;
     if (t.done) {
+      this.closeAlert(t.id);
       t.done = false;
       t.finishedAt = undefined;
-      t.remaining = 60;
-      t.endsAt = Date.now() + 60_000;
+      t.alertedAt = undefined;
+      t.remaining = seconds;
+      t.endsAt = Date.now() + seconds * 1000;
       this.ensureTicking();
     } else if (t.endsAt !== null) {
-      t.endsAt += 60_000;
+      t.endsAt += seconds * 1000;
     } else {
-      t.remaining += 60;
+      t.remaining += seconds;
     }
-    t.total += 60;
+    t.total += seconds;
     this.changed();
   }
 
+  addMinute(id: number): void {
+    this.addTime(id, 60);
+  }
+
   remove(id: number): void {
+    this.closeAlert(id);
     this.timers = this.timers.filter((t) => t.id !== id);
     this.changed();
-    if (!this.timers.some((t) => !t.done)) this.stopTicking();
+    if (!this.needsTicking()) this.stopTicking();
   }
 
   /** Keeps timers with their note when it, or a folder it's in, is renamed or moved. */
@@ -183,19 +216,24 @@ export class TimerManager {
           t.remaining = 0;
           t.finishedAt = ended;
           // No chime: a phone only allows sound after a tap, and this runs as Obsidian opens.
-          this.finish(t, now - ended, false);
+          this.finish(t, now - ended, false, now);
+        } else if (t.done) {
+          // Saved by a version that had no alert time: it counts from now.
+          t.alertedAt ??= now;
+          if (this.alertMs && now - t.alertedAt >= this.alertMs) continue;
         }
       }
       this.timers.push(t);
     }
     this.nextId = Math.max(this.nextId, ...this.timers.map((t) => t.id + 1));
-    if (this.timers.some((t) => !t.done && t.endsAt !== null)) this.ensureTicking();
+    if (this.needsTicking()) this.ensureTicking();
     this.changed();
   }
 
   destroy(): void {
     this.onSave = null;
     this.stopTicking();
+    for (const id of [...this.notices.keys()]) this.closeAlert(id);
     this.timers = [];
     this.listeners.clear();
     if (this.audio) void this.audio.close().catch(() => undefined);
@@ -217,15 +255,20 @@ export class TimerManager {
     this.interval = window.setInterval(() => this.tick(), 500);
   }
 
+  /** Something to watch: a running timer, or a finished one whose alert still has to chime or clear. */
+  private needsTicking(): boolean {
+    return this.timers.some(
+      (t) => (!t.done && t.endsAt !== null) || (t.done && t.alertedAt !== undefined && (this.alertMs > 0 || this.chimes.has(t.id))),
+    );
+  }
+
   private stopTicking(): void {
     if (this.interval !== null) window.clearInterval(this.interval);
     this.interval = null;
   }
 
-  private tick(): void {
-    let anyRunning = false;
+  private tick(now = Date.now()): void {
     let anyFinished = false;
-    const now = Date.now();
     for (const t of this.timers) {
       if (t.done || t.endsAt === null) continue;
       if (now >= t.endsAt) {
@@ -233,21 +276,45 @@ export class TimerManager {
         t.remaining = 0;
         t.finishedAt = t.endsAt;
         // Late when the phone was locked or Obsidian was in the background: the phone pauses it.
-        this.finish(t, now - t.endsAt, true);
+        this.finish(t, now - t.endsAt, true, now);
         anyFinished = true;
-      } else {
-        anyRunning = true;
       }
     }
-    if (anyFinished) this.changed();
+    // The chime again while an alert stands, so a timer that went off while you were away
+    // from the hob is still heard; then quiet.
+    for (const t of this.timers) {
+      const played = this.chimes.get(t.id);
+      if (!t.done || t.alertedAt === undefined || played === undefined) continue;
+      if (played >= CHIME_AT_MS.length) {
+        this.chimes.delete(t.id);
+      } else if (now - t.alertedAt >= CHIME_AT_MS[played]) {
+        this.chimes.set(t.id, played + 1);
+        if (this.soundEnabled) this.chime();
+      }
+    }
+    // An alert left alone clears itself.
+    const gone = this.timers.filter((t) => this.clearsIn(t, now) === 0);
+    for (const t of gone) this.closeAlert(t.id);
+    if (gone.length) this.timers = this.timers.filter((t) => !gone.includes(t));
+    if (anyFinished || gone.length) this.changed();
     else this.emit();
-    if (!anyRunning) this.stopTicking();
+    if (!this.needsTicking()) this.stopTicking();
   }
 
-  private finish(t: Timer, lateMs: number, sound: boolean): void {
+  private finish(t: Timer, lateMs: number, sound: boolean, now: number): void {
     const late = lateMs >= LATE_MS && t.finishedAt ? `, finished ${finishedAgo(lateMs, t.finishedAt)}` : "";
-    new Notice(`Timer done: ${t.label} (step ${t.stepIndex + 1})${late}`, 0);
-    if (sound && this.soundEnabled) this.chime();
+    this.closeAlert(t.id);
+    this.notices.set(t.id, new Notice(`Timer done: ${t.label} (step ${t.stepIndex + 1})${late}`, 0));
+    t.alertedAt = now;
+    if (sound) this.chimes.set(t.id, 0);
+    this.ensureTicking();
+  }
+
+  /** Takes a finished timer's notice down and stops its chimes. */
+  private closeAlert(id: number): void {
+    this.notices.get(id)?.hide();
+    this.notices.delete(id);
+    this.chimes.delete(id);
   }
 
   private changed(): void {
@@ -255,27 +322,41 @@ export class TimerManager {
     this.onSave?.(this.snapshot());
   }
 
+  /** A rising three-note bell (G, C, E), the last note left to ring out. */
   private chime(): void {
     try {
       if (!this.audio) this.audio = new AudioContext();
       const ctx = this.audio;
       if (ctx.state === "suspended") void ctx.resume();
-      const start = ctx.currentTime + 0.02;
-      for (let i = 0; i < 4; i++) {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.value = i % 2 === 0 ? 880 : 1175;
-        const t0 = start + i * 0.32;
-        gain.gain.setValueAtTime(0.0001, t0);
-        gain.gain.exponentialRampToValueAtTime(0.35, t0 + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.28);
-        osc.connect(gain).connect(ctx.destination);
-        osc.start(t0);
-        osc.stop(t0 + 0.3);
-      }
+      const start = ctx.currentTime + 0.03;
+      const out = ctx.createGain();
+      out.gain.value = 0.45;
+      out.connect(ctx.destination);
+      const notes = [783.99, 1046.5, 1318.51];
+      notes.forEach((freq, i) => this.bell(ctx, out, freq, start + i * 0.16, i === notes.length - 1 ? 1.8 : 0.9));
     } catch (e) {
       console.debug("Culinarian: unable to play chime", e);
+    }
+  }
+
+  /** One soft strike: the note, its octave and a faint bright overtone, each fading at its own pace. */
+  private bell(ctx: AudioContext, out: AudioNode, freq: number, at: number, ring: number): void {
+    const partials: [number, number, number][] = [
+      [1, 0.6, ring],
+      [2, 0.18, ring * 0.6],
+      [3.01, 0.06, ring * 0.35],
+    ];
+    for (const [mult, level, decay] of partials) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq * mult;
+      gain.gain.setValueAtTime(0.0001, at);
+      gain.gain.exponentialRampToValueAtTime(level, at + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, at + decay);
+      osc.connect(gain).connect(out);
+      osc.start(at);
+      osc.stop(at + decay + 0.05);
     }
   }
 

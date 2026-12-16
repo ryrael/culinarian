@@ -146,6 +146,7 @@
 .ckm-timer-info { position: relative; flex: 1; display: flex; align-items: baseline; gap: 10px; min-width: 0; cursor: pointer; }
 .ckm-timer-clock { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.2em; }
 .ckm-timer-label { color: var(--text-muted); font-size: 0.85em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ckm-timer-clears { flex-shrink: 0; overflow: visible; }
 .ckm-timer-actions { position: relative; display: flex; gap: 4px; flex-shrink: 0; }
 .ckm-timer-actions .ckm-round-btn { width: 36px; height: 36px; font-size: 0.85em; font-weight: 700; }
 

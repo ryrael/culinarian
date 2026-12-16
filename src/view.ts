@@ -52,7 +52,7 @@ export class CookingView extends ItemView {
   private bodyEl!: HTMLElement;
   private timersEl!: HTMLElement;
   /** Timer rows by timer id, and what they were built for. See renderTimers. */
-  private timerRows = new Map<number, { el: HTMLElement; clock: HTMLElement }>();
+  private timerRows = new Map<number, { el: HTMLElement; clock: HTMLElement; clears: HTMLElement | null }>();
   private timerShape = "";
   private timerHost: HTMLElement | null = null;
 
@@ -473,10 +473,11 @@ export class CookingView extends ItemView {
     el.toggleClass("is-paused", !t.done && t.endsAt === null);
     const info = el.createDiv({ cls: "ckm-timer-info" });
     const clock = info.createSpan({ cls: "ckm-timer-clock" });
-    const row = { el, clock };
+    info.createSpan({ cls: "ckm-timer-label", text: `${t.label} · step ${t.stepIndex + 1}` });
+    const clears = t.done ? info.createSpan({ cls: "ckm-timer-label ckm-timer-clears" }) : null;
+    const row = { el, clock, clears };
     this.timerRows.set(t.id, row);
     this.updateTimerRow(row, t);
-    info.createSpan({ cls: "ckm-timer-label", text: `${t.label} · step ${t.stepIndex + 1}` });
     info.onclick = () => {
       if (this.mode !== "cook" || this.step !== t.stepIndex) this.goTo(t.stepIndex);
     };
@@ -487,19 +488,28 @@ export class CookingView extends ItemView {
       pp.onclick = () => (t.endsAt === null ? tm.resume(t.id) : tm.pause(t.id));
     }
     const plus = actions.createEl("button", { cls: "ckm-round-btn", text: "+1", attr: { "aria-label": "Add one minute" } });
-    plus.onclick = () => tm.addMinute(t.id);
+    plus.onclick = () => tm.addTime(t.id, 60);
+    // A finished timer is the moment you find it needs longer.
+    if (t.done) {
+      const five = actions.createEl("button", { cls: "ckm-round-btn", text: "+5", attr: { "aria-label": "Add five minutes" } });
+      five.onclick = () => tm.addTime(t.id, 300);
+    }
     const x = actions.createEl("button", { cls: "ckm-round-btn", attr: { "aria-label": t.done ? "Dismiss" : "Cancel timer" } });
     icon(x, "x");
     x.onclick = () => tm.remove(t.id);
   }
 
-  private updateTimerRow(row: { el: HTMLElement; clock: HTMLElement }, t: Timer): void {
+  private updateTimerRow(row: { el: HTMLElement; clock: HTMLElement; clears: HTMLElement | null }, t: Timer): void {
     const remaining = this.plugin.timers.remainingSeconds(t);
     const pct = t.total ? Math.min(100, Math.max(0, (1 - remaining / t.total) * 100)) : 100;
     row.el.style.setProperty("--ckm-timer-progress", `${pct}%`);
     // The time it finished, as a phone that was locked only notices when it's unlocked.
     const done = t.finishedAt ? `Done at ${moment(t.finishedAt).format("LT")}` : "Done";
     row.clock.setText(t.done ? done : formatClock(remaining));
+    if (row.clears) {
+      const left = this.plugin.timers.clearsIn(t);
+      row.clears.setText(left === null ? "" : `clears in ${formatClock(left)}`);
+    }
   }
 
   // ---- overview -----------------------------------------------------------
