@@ -8,12 +8,16 @@ Culinarian reads ordinary markdown. There is no special format to learn and noth
 
 <!-- Screenshots: add three phone-width images here (overview, a step, the timers row). -->
 
+## A note on how it's made
+
+Culinarian was created with AI assistance. It's one of my favourite uses of Obsidian: it works really well, and as someone with ADHD it has nearly revolutionised my cooking. If something breaks, please [open an issue](https://github.com/ryrael/culinarian/issues).
+
 ## What it does
 
 - **Overview.** Title, servings and times from the frontmatter, a description, tickable ingredients, the full method and your notes, all on one screen.
 - **Step by step.** Each step on its own card in large text. Tap the card, swipe, or use the arrow keys to move on. A progress bar shows where you are.
 - **Ingredients in the step.** Ingredient names in a step are highlighted, with the amount beside them. Write `{butter}` to force a match, or `{butter|half}` for a partial amount; the rest of the time the plugin works it out.
-- **Tap timers.** Any time in a step ("3 minutes", "1 hour 20 minutes", "8 to 10 mins") becomes a button. Timers keep running while you move between steps, can be paused, extended by a minute, and chime when done.
+- **Tap timers.** Any time in a step ("3 minutes", "1 hour 20 minutes", "8 to 10 mins") becomes a button. Timers keep running while you move between steps and can be paused or extended. A finished timer chimes three times over a minute, offers +1 and +5 buttons, and clears itself after five minutes.
 - **Servings scaling.** Plus and minus buttons scale every parsed quantity, including per-step amounts, and switch units between singular and plural.
 - **Keep awake.** Uses the Screen Wake Lock API where the platform supports it, with a toggle in the header.
 - **Groups.** Sub-headings under Ingredients or Method ("### For the sauce") become groups in the view.
@@ -140,6 +144,7 @@ Culinarian doesn't create anything in your vault on install. When you want the f
 | Open in a new tab | on | Off replaces the current note with the view. |
 | Keep screen awake | on | Screen Wake Lock while the view is active. |
 | Timer sound | on | Chime when a timer finishes; a notice always shows. |
+| Finished timers clear after | 5 minutes | How long a finished timer stays up. Never keeps it until you dismiss it. |
 | Tap the step card to continue | on | Tapping the step moves to the next one. |
 | Start on the steps | off | Skip the overview. |
 | Text size | medium | Four sizes. |
