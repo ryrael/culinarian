@@ -334,7 +334,7 @@ export default class CulinarianPlugin extends Plugin {
 
   /**
    * Create the recipe folder (and a starter recipe if it is empty).
-   * Runs once automatically on first load; the settings button forces it.
+   * Only runs when asked for: the command, the settings button or New recipe.
    * Returns true if the folder was created.
    */
   async ensureRecipeFolder(force: boolean): Promise<boolean> {
