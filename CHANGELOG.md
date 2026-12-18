@@ -4,13 +4,14 @@
 
 Reads recipes in the shapes other people's vaults have them, and fixes a round of bugs.
 
-- **Recipes from anywhere read properly.** A test set in `test/fixtures` holds recipes in thirteen shapes people really have, and each one now reads as it should.
+- **Recipes from anywhere read properly.** A test set in `test/fixtures` holds recipes in fourteen shapes people really have, and each one now reads as it should.
   - A food blog clipped with Obsidian Web Clipper reads the recipe card. The post's chatty ingredient list and its step photos are left out, and servings, prep, cook and total time come from the card.
   - Text pasted from a recipe card or a recipe app: section names on a line of their own ("Ingredients", "Instructions"), the site's bullets and tick boxes (•, ▢), one step per line, and "Servings: 4" or "Prep time: 10 mins" lines. The site's "1x 2x 3x" buttons and nutrition panel are skipped.
   - AI-written recipes: `**For the marinade:**` inside the ingredient list starts a group.
   - Ingredients in a table, ingredients and method inside callouts, `### Step 1` headings, and photos between steps.
   - HTML codes left in by recipe importers (`Salt &amp; pepper`) are decoded.
   - American amounts: "1 ½ teaspoons", "1 (14.5 ounce) can diced tomatoes", and "1⁄2 cup" written with a fraction slash.
+  - Two amounts split by a slash: "200g/7oz plain flour", "200g / 7oz butter", "300ml/10fl oz milk" and "1 tbsp/15ml oil". These used to lose their unit, so the ingredient was named "g/7oz plain flour", didn't light up in the steps and scaled as a bare number. The ingredient list shows the amount as written, and changing the servings scales the first amount and leaves the second out.
   - Section names and timer words in German, French, Spanish, Italian and Dutch, EL, TL and Prise, and "de" after a unit ("250 g de farine").
   - A recipe with no `# Title` line keeps its description, and a `description` in the frontmatter is used when there is one. A first line that only repeats the title is left out, and a blog's long story is cut to its opening paragraphs.
   - A method written as one long paragraph gets a warning that points to Tidy.

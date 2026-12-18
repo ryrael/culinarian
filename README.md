@@ -114,6 +114,7 @@ Most recipes work without being reformatted. Culinarian also understands the sha
 - Ingredients in a table, ingredients and method inside callouts, and `### Step 1` headings with photos between the steps
 - "Serves 4", "Prep time: 10 mins" and "Source:" written as lines in the note, when the frontmatter doesn't have them
 - American amounts: "1 ½ teaspoons", "1 (14.5 ounce) can diced tomatoes"
+- Metric and imperial amounts split by a slash: "200g/7oz plain flour", "300ml/10fl oz milk", "1 tbsp/15ml oil". The list shows them as written, and scaling changes the first amount
 - Section names and timer words in German, French, Spanish, Italian and Dutch, and EL and TL
 
 `test/fixtures` holds an example of each of these, and `npm test` checks every one still reads correctly.

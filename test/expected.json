@@ -173,5 +173,22 @@
     "notesInclude": ["Lovely with crusty bread."],
     "warnings": 1,
     "warningsInclude": ["Read a bold or plain-text line as a section heading"]
+    },
+  "dual-units.txt": {
+    "about": "British amounts with the imperial one after a slash: \"200g/7oz\", \"200g / 7oz\", \"300ml/10fl oz\", \"1 tbsp/15ml\". The second amount stays as written, and is left out when the recipe is scaled.",
+    "title": "Cheese and Chive Drop Scones",
+    "ingredients": 8,
+    "steps": 3,
+    "servings": 4,
+    "has": ["plain flour", "butter", "milk", "oil", "baking powder", "mature cheddar"],
+    "quantities": { "plain flour": "200 g", "butter": "200 g", "milk": "300 ml", "oil": "1 tbsp", "baking powder": "2 tsp", "mature cheddar": "75 g" },
+    "asWritten": { "plain flour": "200g/7oz", "butter": "200g / 7oz", "milk": "300ml/10fl oz", "oil": "1 tbsp/15ml" },
+    "scaled": {
+      "8": { "plain flour": "400 g", "butter": "400 g", "milk": "600 ml", "oil": "2 tbsp", "mature cheddar": "150 g" },
+      "2": { "plain flour": "100 g", "milk": "150 ml", "oil": "½ tbsp" }
+    },
+    "chips": { "0": ["butter", "plain flour", "baking powder"], "1": ["mature cheddar", "chives", "egg", "milk"], "2": ["oil"] },
+    "timers": 1,
+    "warnings": 0
   }
 }
