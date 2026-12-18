@@ -31,7 +31,8 @@ Reads recipes in the shapes other people's vaults have them, and fixes a round o
 - **Renaming a note keeps its timers.** Renaming or moving a recipe mid-cook, or the folder it's in, made its timers vanish from the cooking view.
 - **Amounts come first in the steps.** An ingredient in a step now shows its amount before the name, the way a recipe writes it: "[50g] plain flour".
 - **Smaller fixes.** Images under Notes no longer show as text such as "!photo.jpg|400". The "Start cooking" button no longer shows "[object Object]" when servings or time is a list in the frontmatter. Keep-awake follows the window the recipe is open in, popout windows included. The command "Open Culinarian for current note" is now "Open current note in cooking mode", as Obsidian's plugin review asks.
-- **For developers.** `npm test` runs the test set and `npm run lint` runs Obsidian's review rules. `builtin-modules` is no longer needed.
+- **A form for recipes that don't read properly.** On GitHub, New issue now offers "A recipe doesn't read properly", which asks for the recipe note, what cooking mode showed, what it should have shown, the Obsidian version and the kind of device.
+- **For developers.** `npm test` runs the test set and `npm run lint` runs Obsidian's review rules. Both run on every pull request, with the build. CONTRIBUTING.md now covers setting up, where things are in the source, and the rules the plugin keeps. `builtin-modules` is no longer needed.
 
 ## 1.4.0 (2026-10-10)
 
