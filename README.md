@@ -126,6 +126,8 @@ If a recipe still doesn't read properly, two commands help:
 
 Tidy is deliberately conservative. It leaves alone any recipe that already has proper `## Ingredients` and `## Method` headings, and if it can't account for part of a note — a table, a section of your own — it backs out rather than moving your writing around.
 
+If neither of those sorts it out, please tell me with the [recipe reading form](https://github.com/ryrael/culinarian/issues/new?template=recipe-reading.yml). Paste the note with anything personal taken out, and say what cooking mode showed and what it should have shown.
+
 ## Recipe folder
 
 Culinarian doesn't create anything in your vault on install. When you want the folder, use the **Create the recipe folder with a starter recipe** command or the button in settings — you get a `Recipes` folder with a starter note that doubles as the format guide. Change the folder in settings, or point it at one you already have. Notes in this folder get the header button, come first in the picker, and are the ones the mobile auto-open applies to. The **New recipe** command creates a skeleton note there.

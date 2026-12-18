@@ -8,4 +8,4 @@ The parser (`src/parser.ts`, `src/scale.ts`) has no Obsidian imports, so it can 
 
 When a recipe doesn't read properly, add one like it to `test/fixtures` (in your own words, so nobody's recipe is copied), say in `test/expected.json` what cooking mode should show, and change the parser until `npm test` passes.
 
-Bug reports are most useful with the recipe note that misbehaves attached.
+Bug reports are most useful with the recipe note that misbehaves attached. For a recipe that doesn't read properly, the [recipe reading form](https://github.com/ryrael/culinarian/issues/new?template=recipe-reading.yml) asks for the note and what cooking mode showed.
