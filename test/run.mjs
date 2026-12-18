@@ -67,6 +67,20 @@ for (const [file, exp] of Object.entries(expected)) {
     const got = ing ? formatQuantity(ing.quantity) : "(no such ingredient)";
     check(file, `amount of ${name}`, got === want, `want ${show(want)}, got ${show(got)}`);
   }
+  // The amount in the ingredient list before any scaling, exactly as the recipe wrote it.
+  for (const [name, want] of Object.entries(exp.asWritten ?? {})) {
+    const got = find(name)?.quantityText ?? "(no such ingredient)";
+    check(file, `${name} reads as written`, got === want, `want ${show(want)}, got ${show(got)}`);
+  }
+  // Servings changed to the key: each amount scaled the way cooking mode shows it.
+  for (const [serves, wants] of Object.entries(exp.scaled ?? {})) {
+    const factor = Number(serves) / (r.servings ?? 1);
+    for (const [name, want] of Object.entries(wants)) {
+      const ing = find(name);
+      const got = ing ? formatQuantity(ing.quantity, factor) : "(no such ingredient)";
+      check(file, `${name} for ${serves}`, got === want, `want ${show(want)}, got ${show(got)}`);
+    }
+  }
   for (const [i, want] of Object.entries(exp.chips ?? {})) {
     const step = r.steps[Number(i)];
     const lit = step ? step.uses.map((u) => u.ingredient.name) : [];
