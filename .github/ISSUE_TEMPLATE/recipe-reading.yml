@@ -42,15 +42,6 @@ body:
     validations:
       required: true
 
-  - type: input
-    id: culinarian-version
-    attributes:
-      label: Culinarian version
-      description: Optional. In Settings, Community plugins, under Culinarian.
-      placeholder: "1.5.0"
-    validations:
-      required: false
-
   - type: dropdown
     id: device
     attributes:
