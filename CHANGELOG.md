@@ -2,13 +2,13 @@
 
 ## Unreleased
 
-- Culinarian has its own icon: a chef's hat with a crystal on the front. It is on the ribbon, the note header button, the right-click menu, the Start cooking button and the cooking view's tab, and it takes its colour from your theme.
 - The README image shows a vegan example recipe (crispy tofu strips), and its wording about where recipes come from is simpler.
 
 ## 1.5.0 (2026-12-20)
 
 Reads recipes in the shapes other people's vaults have them, and fixes a round of bugs.
 
+- Culinarian has its own icon: a chef's hat with a crystal on the front. It is on the ribbon, the note header button, the right-click menu, the Start cooking button and the cooking view's tab, and it takes its colour from your theme.
 - **Recipes from anywhere read properly.** A test set in `test/fixtures` holds recipes in fourteen shapes people really have, and each one now reads as it should.
   - A food blog clipped with Obsidian Web Clipper reads the recipe card. The post's chatty ingredient list and its step photos are left out, and servings, prep, cook and total time come from the card.
   - Text pasted from a recipe card or a recipe app: section names on a line of their own ("Ingredients", "Instructions"), the site's bullets and tick boxes (•, ▢), one step per line, and "Servings: 4" or "Prep time: 10 mins" lines. The site's "1x 2x 3x" buttons and nutrition panel are skipped.
