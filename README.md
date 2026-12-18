@@ -2,17 +2,13 @@
 
 Turn any recipe note into a step-by-step cooking view: one step at a time, the ingredients for that step with their amounts, tap timers, servings scaling, and a screen that stays awake while your hands are covered in flour.
 
-It's one of my favourite uses of Obsidian: it works really well, and as someone with ADHD it has nearly revolutionised my cooking.
+It's one of my favourite uses of Obsidian: it works really well, and as someone with ADHD it has nearly revolutionised my cooking. If something breaks, please [open an issue](https://github.com/ryrael/culinarian/issues).
 
 Culinarian reads ordinary markdown. There is no special format to learn and nothing to convert. If your recipe has an Ingredients heading with a bullet list and a Method heading with a numbered list, it already works.
 
 ![Culinarian turns a recipe note into a step-by-step cooking view, with amounts and timers in each step, and reads recipes written in many formats.](docs/showcase.png)
 
 <!-- Screenshots: add three phone-width images here (overview, a step, the timers row). -->
-
-## A note on how it's made
-
-Culinarian was created with AI assistance. If something breaks, please [open an issue](https://github.com/ryrael/culinarian/issues).
 
 ## What it does
 
