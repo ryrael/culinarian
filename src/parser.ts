@@ -21,6 +21,8 @@ export interface IngredientUse {
   ingredient: Ingredient;
   amount: Quantity | null;
   amountText: string | null;
+  /** What this step uses it for, from "{oil|for greasing}". Shown as a note, with no amount. */
+  note: string;
 }
 
 export type Segment =
@@ -435,12 +437,51 @@ function groupMatch(ingGroup: string, stepGroup: string): number {
   return ` ${a} `.includes(` ${b} `) || ` ${b} `.includes(` ${a} `) ? 1 : 0;
 }
 
+/** "For greasing", "to serve": words after the bar that say what the ingredient is for, where an amount usually goes. */
+const PURPOSE_RE = /^(?:for|to)\s+\S/i;
+
+/** True when the ingredient's own note says the same thing ("for greasing" in "plus extra for greasing"). */
+function noteSays(ing: Ingredient, words: string): boolean {
+  const n = normalise(words);
+  return !!n && ` ${normalise(ing.note)} `.includes(` ${n} `);
+}
+
+/**
+ * The words that say what a noted ingredient is for, cut back to a stem: "for greasing" gives
+ * "greas", "to serve" gives "serv", "for the tin" gives "tin". Empty when the note is about
+ * something else ("finely chopped").
+ */
+function purposeStems(ing: Ingredient): string[] {
+  const out: string[] = [];
+  for (const part of ing.note.split(",")) {
+    const words = normalise(part).split(" ");
+    const at = words.findIndex((w) => w === "for" || w === "to");
+    if (at === -1) continue;
+    for (const w of words.slice(at + 1)) {
+      const stem = w.replace(/(?:ing|e)$/, "");
+      if (stem.length > 2 && !/^(?:the|and|you|your)$/.test(stem)) out.push(stem);
+    }
+  }
+  return out;
+}
+
+/**
+ * How well a noted ingredient suits a step: 2 when the step does what the note says ("Grease
+ * the tin" and "oil, for greasing"), 1 when the ingredient has no such note, 0 when its note
+ * is about a job this step doesn't do.
+ */
+function purposeMatch(ing: Ingredient, stepWords: string[]): number {
+  const stems = purposeStems(ing);
+  if (!stems.length) return 1;
+  return stems.some((s) => stepWords.some((w) => w.startsWith(s))) ? 2 : 0;
+}
+
 /** The forms of an ingredient's full name, before any descriptor is stripped. */
 function exactForms(ing: Ingredient): string[] {
   return pluralForms(normalise(ing.name));
 }
 
-function resolveRef(ref: string, ingredients: Ingredient[], stepGroup = "", spent: Set<number> = new Set()): Ingredient | null {
+function resolveRef(ref: string, ingredients: Ingredient[], stepGroup = "", spent: Set<number> = new Set(), hint = ""): Ingredient | null {
   const n = normalise(ref);
   if (!n) return null;
   const own = pluralForms(n);
@@ -459,7 +500,9 @@ function resolveRef(ref: string, ingredients: Ingredient[], stepGroup = "", spen
       const tier = exact.some((f) => own.includes(f)) ? 800 : exact.some((f) => forms.includes(f)) ? 400 : 0;
       // The same name listed twice (oil for the beef, oil for the broccoli): once an earlier step
       // has used one in full, the next mention goes to the other.
-      score = 1000 + tier + groupMatch(ing.group, stepGroup) * 100 + (spent.has(ing.id) ? 0 : 50) + ing.name.length;
+      // "{oil|for greasing}" with oil listed twice: the one whose own note says "for greasing".
+      const noted = hint && noteSays(ing, hint) ? 300 : 0;
+      score = 1000 + tier + noted + groupMatch(ing.group, stepGroup) * 100 + (spent.has(ing.id) ? 0 : 50) + ing.name.length;
     }
     else {
       const name = normalise(ing.name);
@@ -556,29 +599,37 @@ function buildStep(
   let segments: Segment[] = [{ kind: "text", text }];
   segments = splitBy(segments, REF_RE, (m) => {
     const ref = m[1].trim();
-    const ing = resolveRef(ref, ingredients, group, spent);
+    const hint = (m[2] ?? "").trim();
+    const ing = resolveRef(ref, ingredients, group, spent, hint);
     if (!ing) {
       warnings.push(`Step ${index + 1} mentions "${ref}", which is not in the ingredient list.`);
       return { seg: { kind: "missing", text: ref, ref } };
     }
-    const { amount, amountText } = parseAmount(m[2] ?? "", ing);
-    const use: IngredientUse = { ingredient: ing, amount, amountText };
+    // Words after the bar that say what it is for ("for greasing", "to serve") are a note. Read as
+    // an amount they gave a "for greasing" badge and "for greasing vegetable oil (of 200ml)".
+    const purpose = !!hint && (PURPOSE_RE.test(hint) || noteSays(ing, hint));
+    // An unmeasured ingredient that carries the same note is used as listed, and shows its own note.
+    const asListed = purpose && !ing.quantity && noteSays(ing, hint);
+    const { amount, amountText } = purpose ? { amount: null, amountText: null } : parseAmount(hint, ing);
+    const use: IngredientUse = { ingredient: ing, amount, amountText, note: purpose && !asListed ? hint : "" };
     uses.push(use);
     used.add(ing.id);
     return { seg: { kind: "ingredient", text: ref, use } };
   });
   if (autoDetect && aliasIndex.re) {
+    const stepWords = normalise(text).split(" ");
     segments = splitBy(segments, aliasIndex.re, (m) => {
       const word = m[2].toLowerCase();
       const free = (aliasIndex.map.get(word) ?? []).filter((c) => !used.has(c.id));
       if (!free.length) return null;
       // Two ingredients can answer to the same word (salt for the chicken, salt for the dip).
-      // Prefer the one under this step's heading, then the one whose full name is the word,
-      // then one an earlier step hasn't already used in full.
+      // Prefer the one under this step's heading, then the one whose note fits what the step
+      // does (oil "for greasing" when the step greases, the measured oil when it doesn't), then
+      // the one whose full name is the word, then one an earlier step hasn't already used in full.
       const rank = (c: Ingredient) =>
-        groupMatch(c.group, group) * 4 + (exactForms(c).includes(word) ? 2 : 0) + (spent.has(c.id) ? 0 : 1);
+        groupMatch(c.group, group) * 12 + purposeMatch(c, stepWords) * 4 + (exactForms(c).includes(word) ? 2 : 0) + (spent.has(c.id) ? 0 : 1);
       const ing = free.reduce((best, c) => (rank(c) > rank(best) ? c : best));
-      const use: IngredientUse = { ingredient: ing, amount: null, amountText: null };
+      const use: IngredientUse = { ingredient: ing, amount: null, amountText: null, note: "" };
       uses.push(use);
       used.add(ing.id);
       return { seg: { kind: "ingredient", text: m[2], use }, lead: m[1].length };
@@ -611,7 +662,7 @@ function buildStep(
   // Used up: named with no part, or with a part that is the whole amount ({oil|1 tbsp} of 1 tbsp).
   for (const u of uses) {
     const q = u.ingredient.quantity;
-    const whole = !u.amount && !u.amountText;
+    const whole = !u.amount && !u.amountText && !u.note;
     const all = !!(u.amount && q && u.amount.value === q.value && u.amount.unit.toLowerCase() === q.unit.toLowerCase());
     if (whole || all) spent.add(u.ingredient.id);
   }

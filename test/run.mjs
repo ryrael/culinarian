@@ -87,6 +87,18 @@ for (const [file, exp] of Object.entries(expected)) {
     const missing = want.filter((w) => !lit.some((l) => same(l, w)));
     check(file, `step ${Number(i) + 1} lights up ${show(want)}`, missing.length === 0, `missing ${show(missing)}; lit ${show(lit)}`);
   }
+  // The "In this step" list under a step, each line the way cooking mode writes it: the amount,
+  // the name, then a note. A part of a measured ingredient adds "(of 200ml)".
+  for (const [i, want] of Object.entries(exp.inStep ?? {})) {
+    const got = (r.steps[Number(i)]?.uses ?? []).map((u) => {
+      const full = u.ingredient.quantityText;
+      const part = u.amount ? formatQuantity(u.amount) : u.amountText;
+      const amount = u.note ? "" : part ?? full;
+      const note = u.note || (part ? (full && full !== part ? `(of ${full})` : "") : u.ingredient.note);
+      return [amount, u.ingredient.name].filter(Boolean).join(" ") + (note ? (note.startsWith("(") ? " " : ", ") + note : "");
+    });
+    check(file, `step ${Number(i) + 1} lists ${show(want)}`, show(got) === show(want), `got ${show(got)}`);
+  }
   for (const [i, want] of Object.entries(exp.stepIncludes ?? {})) {
     const text = r.steps[Number(i)]?.text ?? "";
     for (const w of want) check(file, `step ${Number(i) + 1} says "${w}"`, text.includes(w), `step is ${show(text)}`);
@@ -120,7 +132,9 @@ for (const [file, exp] of Object.entries(expected)) {
     check(file, `ingredient name is clean`, !bad, `${show(ing.name)} (from ${show(ing.raw)})`);
   }
   for (const s of r.steps) {
-    const bad = JUNK.find((re) => re.test(s.text)) || !stripMarks(s.text);
+    // "{butter|half}" is the plugin's own way to name an ingredient, so its | is not a table's.
+    const plain = s.text.replace(/\{[^{}]*\}/g, "");
+    const bad = JUNK.find((re) => re.test(plain)) || !stripMarks(s.text);
     check(file, `step text is clean`, !bad, show(s.text));
   }
 }
