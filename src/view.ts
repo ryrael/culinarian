@@ -1,4 +1,5 @@
 import { ItemView, Notice, Platform, TFile, WorkspaceLeaf, moment, setIcon } from "obsidian";
+import { CULINARIAN_ICON } from "./icon";
 import type CulinarianPlugin from "./main";
 import { FONT_SIZES } from "./settings";
 import { parseRecipe, stripInline, type Ingredient, type IngredientUse, type Recipe, type Segment, type Step } from "./parser";
@@ -76,7 +77,7 @@ export class CookingView extends ItemView {
   }
 
   getIcon(): string {
-    return "chef-hat";
+    return CULINARIAN_ICON;
   }
 
   // ---------------------------------------------------------------------
@@ -322,7 +323,7 @@ export class CookingView extends ItemView {
   private renderEmpty(): void {
     const box = this.root.createDiv({ cls: "ckm-empty" });
     const ic = box.createDiv({ cls: "ckm-empty-icon" });
-    icon(ic, "chef-hat", "utensils");
+    icon(ic, CULINARIAN_ICON, "utensils");
     box.createEl("h2", { text: "Culinarian" });
     box.createEl("p", {
       text: this.file
