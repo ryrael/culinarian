@@ -136,7 +136,7 @@ Culinarian doesn't create anything in your vault on install. When you want the f
 
 | Setting | Default | What it does |
 |---|---|---|
-| Recipe folder | `Recipes` | Where recipes live. Created if missing. |
+| Recipe folder | `Recipes` | Where recipes live. Created when you ask for it, with the command or the button beside this setting. |
 | Ingredients / Method / Notes headings | see above | Comma-separated heading names the parser recognises. |
 | Detect ingredients automatically | on | Highlight ingredient names in steps without braces. |
 | Button in the note header | recipe notes | Chef's hat next to the other view actions. |
@@ -168,7 +168,7 @@ The [`examples`](examples) folder has a handful of recipes written for the plugi
 Culinarian is free and will stay free. If it has earned its place in your kitchen:
 
 - [Ko-fi](https://ko-fi.com/RYAN0732)
-- Star or watch the [repository](https://github.com/ryrael/culinarian); issues and pull requests are welcome.
+- Star or watch the [repository](https://github.com/ryrael/culinarian); issues and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) says how to build and test it.
 
 ## Privacy
 
