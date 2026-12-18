@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The README image shows a vegan example recipe (crispy tofu strips), and its wording about where recipes come from is simpler.
+
 ## 1.5.0 (2026-12-20)
 
 Reads recipes in the shapes other people's vaults have them, and fixes a round of bugs.
