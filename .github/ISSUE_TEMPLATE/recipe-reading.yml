@@ -1,0 +1,54 @@
+name: A recipe doesn't read properly
+description: Cooking mode got part of a recipe wrong, such as an ingredient, a step, an amount or a timer.
+title: "Recipe doesn't read properly: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. A copy of the recipe note is the most useful thing you can send, because it lets the problem be reproduced and added to the test set.
+
+        This page is public. Before you paste, take out anything personal: names, addresses, links to your own notes, and anything else you'd rather not share. If the recipe came from a book or a website, the part that reads wrongly is enough.
+
+  - type: textarea
+    id: recipe
+    attributes:
+      label: The recipe note
+      description: Paste the note as it is in your vault, frontmatter included, with anything personal taken out. Open it in source mode first so the markdown comes across as written.
+      render: markdown
+    validations:
+      required: true
+
+  - type: textarea
+    id: showed
+    attributes:
+      label: What cooking mode showed
+      description: For example, an ingredient missing from the list, two steps run together, or an amount on the wrong step. A screenshot helps if you have one.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What it should have shown
+    validations:
+      required: true
+
+  - type: input
+    id: obsidian-version
+    attributes:
+      label: Obsidian version
+      description: In Obsidian, open Settings, then General.
+      placeholder: "1.8.10"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: device
+    attributes:
+      label: Phone, tablet or computer
+      options:
+        - Phone
+        - Tablet
+        - Computer
+    validations:
+      required: true
