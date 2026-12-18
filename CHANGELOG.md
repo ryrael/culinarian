@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The README says near the top what Culinarian has done for my own cooking, as someone with ADHD.
 - A social preview image for the repository, `docs/social-preview.png`, with the page that makes it.
 - The README image shows a vegan example recipe (crispy tofu strips), and its wording about where recipes come from is simpler.
 
