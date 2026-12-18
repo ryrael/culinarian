@@ -624,6 +624,8 @@ export class CookingView extends ItemView {
   }
 
   private useAmount(use: IngredientUse): string {
+    // "{oil|for greasing}": a little of it for a job, so no amount is claimed.
+    if (use.note) return "";
     if (use.amount) return formatQuantity(use.amount, this.factor);
     if (use.amountText) return use.amountText;
     return this.ingredientQuantity(use.ingredient);
@@ -667,7 +669,8 @@ export class CookingView extends ItemView {
           const full = this.ingredientQuantity(u.ingredient);
           if (full && full !== amt) li.createSpan({ cls: "ckm-ing-note", text: ` (of ${full})` });
         }
-        if (u.ingredient.note && !u.amount && !u.amountText) li.createSpan({ cls: "ckm-ing-note", text: `, ${u.ingredient.note}` });
+        if (u.note) li.createSpan({ cls: "ckm-ing-note", text: `, ${u.note}` });
+        else if (u.ingredient.note && !u.amount && !u.amountText) li.createSpan({ cls: "ckm-ing-note", text: `, ${u.ingredient.note}` });
       }
     }
 
@@ -727,7 +730,11 @@ export class CookingView extends ItemView {
         if (amt) chip.createSpan({ cls: "ckm-chip-qty", text: amt });
         chip.createSpan({ cls: "ckm-chip-name", text: stripInline(seg.text) });
         const full = this.ingredientQuantity(seg.use.ingredient);
-        const tip = partial && full ? `${seg.use.ingredient.name}: ${amt} of ${full}` : `${full} ${seg.use.ingredient.name}`.trim();
+        const tip = seg.use.note
+          ? `${seg.use.ingredient.name}, ${seg.use.note}`
+          : partial && full
+            ? `${seg.use.ingredient.name}: ${amt} of ${full}`
+            : `${full} ${seg.use.ingredient.name}`.trim();
         chip.setAttr("title", tip);
         chip.setAttr("aria-label", tip);
         chip.onclick = () => new Notice(tip);

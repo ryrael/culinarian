@@ -18,7 +18,7 @@ Culinarian was created with AI assistance. If something breaks, please [open an 
 
 - **Overview.** Title, servings and times from the frontmatter, a description, tickable ingredients, the full method and your notes, all on one screen.
 - **Step by step.** Each step on its own card in large text. Tap the card, swipe, or use the arrow keys to move on. A progress bar shows where you are.
-- **Ingredients in the step.** Ingredient names in a step are highlighted, with the amount beside them. Write `{butter}` to force a match, or `{butter|half}` for a partial amount; the rest of the time the plugin works it out.
+- **Ingredients in the step.** Ingredient names in a step are highlighted, with the amount beside them. Write `{butter}` to force a match, `{butter|half}` for a partial amount, or `{butter|for greasing}` to say what it is for; the rest of the time the plugin works it out.
 - **Tap timers.** Any time in a step ("3 minutes", "1 hour 20 minutes", "8 to 10 mins") becomes a button. Timers keep running while you move between steps and can be paused or extended. A finished timer chimes three times over a minute, offers +1 and +5 buttons, and clears itself after five minutes.
 - **Servings scaling.** Plus and minus buttons scale every parsed quantity, including per-step amounts, and switch units between singular and plural.
 - **Keep awake.** Uses the Screen Wake Lock API where the platform supports it, with a toggle in the header.

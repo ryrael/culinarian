@@ -190,5 +190,22 @@
     "chips": { "0": ["butter", "plain flour", "baking powder"], "1": ["mature cheddar", "chives", "egg", "milk"], "2": ["oil"] },
     "timers": 1,
     "warnings": 0
+    },
+  "greasing-notes.txt": {
+    "about": "An ingredient listed twice, once measured and once with a note such as \"for greasing\" or \"for dusting\". A step that greases or dusts gets the noted one, with the note shown as a note. \"{milk|to glaze}\" on a measured ingredient reads as a note too, where it used to show \"to glaze\" as the amount.",
+    "title": "Lemon Yoghurt Loaf",
+    "ingredients": 9,
+    "steps": 6,
+    "servings": 8,
+    "inStep": {
+      "0": ["sunflower oil, for greasing"],
+      "1": ["plain flour, for dusting"],
+      "2": ["150ml sunflower oil", "2 eggs", "150g caster sugar", "100ml milk"],
+      "3": ["200g plain flour", "1 lemon, zested"],
+      "4": ["milk, to glaze"],
+      "5": ["icing sugar, to serve"]
+    },
+    "timers": 2,
+    "warnings": 0
   }
 }
