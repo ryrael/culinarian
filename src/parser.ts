@@ -160,10 +160,14 @@ const UNIT_ALT = UNITS.map((u) => u.replace(/\s+/g, "\\s+")).join("|");
 const QTY_RE = new RegExp(String.raw`^(${NUM_SRC})(?:\s*(?:-|–|—|to)\s*(${NUM_SRC}))?\s*(.*)$`, "i");
 const MULT_RE = new RegExp(String.raw`^[x×]\s*(${NUM_SRC})\s*(.*)$`, "i");
 // "250 g de farine", "200 g di farina", "50 cl d'huile": the small word after the unit goes too.
-const UNIT_RE = new RegExp(String.raw`^(${UNIT_ALT})\.?(?=\s|$)\s*(?:(?:of|de|di)\s+|d['’])?(.*)$`, "i");
+// A slash can follow the unit straight away: "200g/7oz".
+const UNIT_RE = new RegExp(String.raw`^(${UNIT_ALT})\.?(?=\s|$|\/)\s*(?:(?:of|de|di)\s+|d['’])?(.*)$`, "i");
+// The same amount in other units after a slash: "200g/7oz", "200g / 7oz", "1 tbsp/15ml". It stays
+// in the amount as written, and only the first amount is scaled.
+const ALT_AMOUNT_RE = new RegExp(String.raw`^\/\s*(?:${NUM_SRC})\s*(?:${UNIT_ALT})\.?(?=\s|$)\s*(?:of\s+)?(.*)$`, "i");
 // A size word can sit in front of the unit: "1 large head broccoli", "1 small tin tuna", "4 heaped tbsp".
 const SIZED_UNIT_RE = new RegExp(
-  String.raw`^(small|medium|large|big|heaped|level|generous)\s+(${UNIT_ALT})\.?(?=\s|$)\s*(?:of\s+)?(.+)$`,
+  String.raw`^(small|medium|large|big|heaped|level|generous)\s+(${UNIT_ALT})\.?(?=\s|$|\/)\s*(?:of\s+)?(.+)$`,
   "i",
 );
 const CONTAINER_RE = /^(?:tins?|cans?|jars?|packs?|packets?|bottles?|sachets?|pots?|tubs?|bags?|box(?:es)?|cartons?|punnets?|blocks?|pouch(?:es)?)\b\s*(?:of\s+)?(.*)$/i;
@@ -279,6 +283,8 @@ export function parseIngredientLine(raw: string, group: string, id: number): Ing
     if (um) {
       unit = um[1].replace(/\s+/g, " ");
       rest = um[2];
+      const alt = rest.match(ALT_AMOUNT_RE);
+      if (alt) rest = alt[1];
       const cm = rest.match(CONTAINER_RE);
       if (cm) rest = cm[1];
     }
