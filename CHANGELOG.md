@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.5.0 (2026-12-20)
+
 Reads recipes in the shapes other people's vaults have them, and fixes a round of bugs.
 
 - **Recipes from anywhere read properly.** A test set in `test/fixtures` holds recipes in fourteen shapes people really have, and each one now reads as it should.
