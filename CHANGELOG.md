@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Culinarian has its own icon: a chef's hat with a crystal on the front. It is on the ribbon, the note header button, the right-click menu, the Start cooking button and the cooking view's tab, and it takes its colour from your theme.
 - The README image shows a vegan example recipe (crispy tofu strips), and its wording about where recipes come from is simpler.
 
 ## 1.5.0 (2026-12-20)

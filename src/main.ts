@@ -19,6 +19,7 @@ import {
   splitList,
   type CulinarianSettings,
 } from "./settings";
+import { CULINARIAN_ICON, registerCulinarianIcon } from "./icon";
 import { CookingView, VIEW_TYPE } from "./view";
 import { TimerManager } from "./timers";
 import { SERVINGS_KEYS, TOTAL_TIME_KEYS, fmString, parseRecipe, timeString, type ParseOptions } from "./parser";
@@ -38,6 +39,7 @@ export default class CulinarianPlugin extends Plugin {
   private autoOpenSuppressed = new Map<string, number>();
 
   async onload(): Promise<void> {
+    registerCulinarianIcon();
     await this.loadSettings();
     this.timers.soundEnabled = this.settings.timerSound;
     this.timers.setAlertMinutes(this.settings.timerAlertMinutes);
@@ -56,7 +58,7 @@ export default class CulinarianPlugin extends Plugin {
     this.registerView(VIEW_TYPE, (leaf) => new CookingView(leaf, this));
 
     // Always added. Obsidian's own ribbon settings hide it, on desktop and mobile alike.
-    this.addRibbonIcon("chef-hat", "Open Culinarian", () => {
+    this.addRibbonIcon(CULINARIAN_ICON, "Open Culinarian", () => {
       const file = this.app.workspace.getActiveFile();
       if (file && file.extension === "md") void this.open(file);
       else new RecipePicker(this).open();
@@ -187,7 +189,7 @@ export default class CulinarianPlugin extends Plugin {
     menu.addItem((item) =>
       item
         .setTitle("Open in Culinarian")
-        .setIcon("chef-hat")
+        .setIcon(CULINARIAN_ICON)
         .setSection("action")
         .onClick(() => void this.open(file)),
     );
@@ -271,7 +273,7 @@ export default class CulinarianPlugin extends Plugin {
         (this.settings.headerButton === "always" || this.isRecipe(file));
       const existing = this.headerButtons.get(view);
       if (wanted && !existing) {
-        const el = view.addAction("chef-hat", "Open in Culinarian", () => {
+        const el = view.addAction(CULINARIAN_ICON, "Open in Culinarian", () => {
           if (view.file) void this.open(view.file);
         });
         el.addClass("ckm-header-action");
@@ -293,7 +295,7 @@ export default class CulinarianPlugin extends Plugin {
     const box = el.createDiv({ cls: "ckm-inline" });
     box.toggleClass("ckm-inline-fm", fromFrontmatter);
     const btn = box.createEl("button", { cls: "ckm-inline-btn mod-cta" });
-    setIcon(btn.createSpan({ cls: "ckm-inline-icon" }), "chef-hat");
+    setIcon(btn.createSpan({ cls: "ckm-inline-icon" }), CULINARIAN_ICON);
     btn.createSpan({ text: "Start cooking" });
     btn.onclick = () => void this.open(file);
     const cache = this.app.metadataCache.getFileCache(file);
